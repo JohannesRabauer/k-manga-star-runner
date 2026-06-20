@@ -1,0 +1,138 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #1a0033;
+  overflow: hidden;
+  color: #fff;
+}
+
+#app {
+  width: 100dvw;
+  height: 100dvh;
+  position: relative;
+  margin: 0 auto;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* UI Overlays */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  pointer-events: none;
+}
+
+.ui-overlay > * { pointer-events: auto; }
+
+/* HUD */
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Title */
+.game-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  -webkit-text-stroke: 2px #FF69B4;
+  text-shadow: 0 0 20px #FF69B4, 0 4px 8px rgba(0,0,0,0.6);
+  animation: pulse 2s infinite;
+}
+
+/* Buttons */
+.btn-primary {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #FF69B4, #8B5CF6);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn-primary:active { transform: scale(0.95); }
+
+.btn-option {
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  border: 2px solid #555;
+  border-radius: 12px;
+  background: #2a1045;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-option.active {
+  border-color: #FF69B4;
+  background: #4a1065;
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+
+/* Customize Panel */
+.customize-panel {
+  background: rgba(26, 0, 51, 0.95);
+  border: 1px solid #FF69B4;
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.customize-panel label {
+  font-size: 0.85rem;
+  color: #00CED1;
+  margin-top: 0.5rem;
+}
+
+.customize-panel input[type="color"] {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.3s ease-out; }
